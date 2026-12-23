@@ -20,11 +20,17 @@ function points(array $equipe): int
 /** Les équipes triées par points, la meilleure d'abord, avec leurs points et leurs matchs joués. */
 function classement_equipes(): array
 {
-    // À FAIRE · étape 4
-    //   - ajouter à chaque équipe ses 'points' et ses matchs 'joues' (foreach avec $i) ;
-    //   - trier : usort($equipes, fn($a, $b) => $b['points'] <=> $a['points']);
-    //   - étape 7 : après le tri, donner à chaque équipe son 'rang' (1, 2, 3...).
-    a_faire('classement_equipes() dans app/modeles.php : étape 4');
+    $equipes = toutes_les_equipes();
+
+    foreach ($equipes as $i => $equipe) {
+        $equipes[$i]['points'] = points($equipe);
+        $equipes[$i]['joues'] = $equipe['victoires'] + $equipe['nuls'] + $equipe['defaites'];
+    }
+
+    usort($equipes, fn($a, $b) => $b['points'] <=> $a['points']);
+
+    // Étape 7 : après le tri, donner à chaque équipe son 'rang' (1, 2, 3...).
+    return $equipes;
 }
 
 /** L'équipe qui a cet identifiant, ou null si elle n'existe pas. */
