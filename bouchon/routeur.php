@@ -35,8 +35,16 @@ function correspond(string $motif, string $chemin): ?array
 /** Parcourt la table des routes, renvoie [controleur, parametres] ou null. */
 function trouver(array $routes, string $methode, string $chemin): ?array
 {
-    // À FAIRE · étape 2
-    //   $routes est une liste de [methode, motif, controleur].
-    //   Une route convient si la méthode est la même ET si correspond() ne renvoie pas null.
-    a_faire('trouver() dans bouchon/routeur.php : étape 2');
+    foreach ($routes as [$methode_route, $motif, $controleur]) {
+        if ($methode_route !== $methode) {
+            continue;
+        }
+
+        $parametres = correspond($motif, $chemin);
+        if ($parametres !== null) {
+            return [$controleur, $parametres];
+        }
+    }
+
+    return null;
 }
