@@ -7,8 +7,8 @@ const FICHIER_EQUIPES = __DIR__ . '/../data/equipes.json';
 /** Toutes les équipes du fichier JSON, dans l'ordre du fichier. */
 function toutes_les_equipes(): array
 {
-    // À FAIRE · étape 4 : file_get_contents(FICHIER_EQUIPES), puis json_decode(..., true)
-    a_faire('toutes_les_equipes() dans app/modeles.php : étape 4');
+    $json = file_get_contents(FICHIER_EQUIPES);
+    return json_decode($json, true);
 }
 
 /** Règlement du tournoi : 3 points par victoire, 1 par nul. */
