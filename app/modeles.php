@@ -14,8 +14,7 @@ function toutes_les_equipes(): array
 /** Règlement du tournoi : 3 points par victoire, 1 par nul. */
 function points(array $equipe): int
 {
-    // À FAIRE · étape 4
-    a_faire('points() dans app/modeles.php : étape 4');
+    return 3 * $equipe['victoires'] + $equipe['nuls'];
 }
 
 /** Les équipes triées par points, la meilleure d'abord, avec leurs points et leurs matchs joués. */
