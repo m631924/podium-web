@@ -6,9 +6,7 @@ const DOSSIER_VUES = __DIR__ . '/../app/vues';
 /** Échappe une valeur avant de la mettre dans le HTML : < devient &lt;, etc. */
 function e(mixed $valeur): string
 {
-    // À FAIRE · étape 3 : e('<script>') → '&lt;script&gt;'   e(12) → '12'
-    //   Indice : htmlspecialchars(), comme dans le portfolio. Il veut du texte : (string) $valeur.
-    a_faire('e() dans bouchon/vue.php : étape 3');
+    return htmlspecialchars((string) $valeur, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
 /**
