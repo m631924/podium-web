@@ -21,9 +21,10 @@ function redirection(string $adresse): array
 /** La page renvoyée quand aucune route ne correspond. */
 function page_404(string $chemin): array
 {
-    // PROVISOIRE. À FAIRE · étape 3 : poser cette page dans le gabarit, avec
-    //   rendre('404', ['titre' => 'Page introuvable', 'chemin' => $chemin])
-    return reponse("<h1>404</h1><p>Rien à l'adresse $chemin.</p>", 404);
+    return reponse(rendre('404', [
+        'titre' => 'Page introuvable',
+        'chemin' => $chemin,
+    ]), 404);
 }
 
 
