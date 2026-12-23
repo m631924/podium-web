@@ -13,9 +13,11 @@ function accueil(array $requete): array
 
 function classement(array $requete): array
 {
-    // Étape 3 : poser la page provisoire dans le gabarit commun.
-    // Étape 4 : classement_equipes(), puis la vue 'classement'.
-    return reponse(rendre('bientot', ['titre' => 'Classement']));
+    $equipes = classement_equipes();
+    return reponse(rendre('classement', [
+        'titre' => 'Classement',
+        'equipes' => $equipes,
+    ]));
 }
 
 function fiche_equipe(array $requete, string $id): array
