@@ -5,10 +5,12 @@
 
 function accueil(array $requete): array
 {
-    // Étape 3 : poser la page provisoire dans le gabarit commun.
-    // Étape 4 : plus de HTML ici. classement_equipes(), puis la vue 'accueil' (fournie) avec
-    //   'titre', 'nb_equipes' et 'leader' (l'équipe en tête).
-    return reponse(rendre('bientot', ['titre' => 'Accueil']));
+    $equipes = classement_equipes();
+    return reponse(rendre('accueil', [
+        'titre' => 'Accueil',
+        'nb_equipes' => count($equipes),
+        'leader' => $equipes[0],
+    ]));
 }
 
 function classement(array $requete): array
