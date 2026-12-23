@@ -10,13 +10,26 @@
  */
 function correspond(string $motif, string $chemin): ?array
 {
-    // À FAIRE · étape 2 : sans paramètre. Même chemin : []. Sinon : null.
-    //   Indice : explode('/', trim('/equipes/3', '/')) donne ['equipes', '3'].
-    //   Comparez les morceaux du motif et du chemin, un par un.
-    // À FAIRE · étape 5 : un morceau du motif entre accolades, comme {id}, accepte
-    //   n'importe quel morceau du chemin, et le range dans le tableau : ['id' => '3'].
-    //   Indices : str_starts_with(), str_ends_with(), substr($m, 1, -1).
-    a_faire('correspond() dans bouchon/routeur.php : étape 2');
+    $morceaux_motif = explode('/', trim($motif, '/'));
+    $morceaux_chemin = explode('/', trim($chemin, '/'));
+
+    if (count($morceaux_motif) !== count($morceaux_chemin)) {
+        return null;
+    }
+
+    $parametres = [];
+    foreach ($morceaux_motif as $index => $morceau_motif) {
+        $morceau_chemin = $morceaux_chemin[$index];
+
+        if (str_starts_with($morceau_motif, '{') && str_ends_with($morceau_motif, '}')) {
+            $nom = substr($morceau_motif, 1, -1);
+            $parametres[$nom] = $morceau_chemin;
+        } elseif ($morceau_motif !== $morceau_chemin) {
+            return null;
+        }
+    }
+
+    return $parametres;
 }
 
 /** Parcourt la table des routes, renvoie [controleur, parametres] ou null. */
